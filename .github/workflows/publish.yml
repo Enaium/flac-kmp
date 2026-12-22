@@ -7,7 +7,7 @@ name: Publish
 # Maven Central coordinates are immutable, so each publication is produced by
 # exactly one runner:
 #
-#   macos-latest   -> :flac-kmp metadata + jvm + all Apple target klibs
+#   macos-15       -> :flac-kmp metadata + jvm + all Apple target klibs
 #                     (macos/ios/tvos/watchos) +
 #                     flac-kmp-jni-jvm-darwin-{aarch64,x86_64}
 #   ubuntu-latest  -> :flac-kmp linuxX64/linuxArm64/mingwX64 klibs +
@@ -31,7 +31,7 @@ name: Publish
 jobs:
   publish-macos:
     name: Publish macOS (metadata + jvm + Apple klibs)
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
