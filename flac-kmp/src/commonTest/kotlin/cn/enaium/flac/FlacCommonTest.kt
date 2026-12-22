@@ -75,7 +75,11 @@ class FlacCommonTest {
 
     @Test
     fun versionAndFormatHelpers() {
-        assertEquals("1.5.0", Flac.version())
+        // libFLAC reports "1.5.0" when the tag is available and
+        // "git-<hash> <date>" for a tagless checkout.
+        val version = Flac.version()
+        assertTrue(version.isNotBlank(), "version string must not be empty")
+        assertTrue(version == "1.5.0" || version.startsWith("git-"), "unexpected version: $version")
         assertTrue(Flac.supportsOgg)
 
         assertTrue(Flac.sampleRateIsValid(44_100))
