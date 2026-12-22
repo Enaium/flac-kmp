@@ -1,0 +1,15 @@
+package = flac
+headers = flac_kmp_bridge.h
+compilerOpts = -std=c11
+
+# Platform-specific linker options baked into the klib and applied when the
+# consumer's final binary is linked. The merged libflac_kmp.a (libFLAC +
+# libogg + bridge) is embedded in the klib itself; only the C runtime's
+# math/thread libraries are referenced.
+linkerOpts.osx = -lm
+linkerOpts.ios = -lm
+linkerOpts.tvos = -lm
+linkerOpts.watchos = -lm
+linkerOpts.linux = -lm -lpthread
+linkerOpts.android = -lm
+linkerOpts.mingw = -lm

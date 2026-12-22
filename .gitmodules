@@ -1,0 +1,6 @@
+[submodule "includes/flac"]
+	path = includes/flac
+	url = https://github.com/xiph/flac.git
+[submodule "includes/ogg"]
+	path = includes/ogg
+	url = https://github.com/xiph/ogg.git
